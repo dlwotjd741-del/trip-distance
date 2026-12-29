@@ -41,7 +41,7 @@ tr.wait td{color:var(--mute)}tr.fail td{background:#fdecea}td.act div{color:#b32
 /* 표: 칸 너비를 고정해 짧은 말이 중간에서 끊기지 않게 함 */
 table{letter-spacing:-.04em}td:first-child,#trips td:nth-child(4){letter-spacing:-.01em}#trips td:nth-child(n+2):nth-child(-n+6):not(:nth-child(4)){letter-spacing:-.065em}td.one{white-space:nowrap}th{white-space:nowrap}
 @media(min-width:761px){table{table-layout:fixed;font-size:15px}td{height:52px;padding:7px 10px}
-#trips th:nth-child(1){width:108px}#trips th:nth-child(2){width:80px}#trips th:nth-child(3){width:140px}#trips th:nth-child(4){width:84px}#trips th:nth-child(5){width:104px}#trips td:nth-child(-n+5){padding-inline:5px}#trips th:nth-child(7),#ptab th:nth-child(4){width:122px}
+#trips th:nth-child(1){width:108px}#trips th:nth-child(2){width:106px}#trips th:nth-child(3){width:140px}#trips th:nth-child(4){width:84px}#trips th:nth-child(5){width:104px}#trips td:nth-child(-n+5){padding-inline:5px}#trips th:nth-child(7),#ptab th:nth-child(4){width:122px}
 #ptab th:nth-child(2),#ptab th:nth-child(3){width:110px}td.act{padding-inline:4px;width:auto}}
 @media(max-width:760px){#ptab{font-size:15px}#ptab th,#ptab td{padding-inline:6px}}
 </style></head><body>
@@ -118,7 +118,7 @@ function draw(){D=view();opts($('#fy'),'전체',[...new Set(D.trips.map(t=>t.dat
 function rows(){$('#fm').disabled=!$('#fy').value;const l=shown().map((t,i)=>[t,i]).sort((a,b)=>b[0].date.localeCompare(a[0].date)||b[1]-a[1]).map(x=>x[0]);
 $('#sum').textContent=`${l.length.toLocaleString()}건, 합계 ${num(Math.round(l.reduce((s,t)=>s+(t.km||0),0)*10)/10)}km`;$('#exp').disabled=!l.length;
 const b=$('#trips tbody');if(!l.length){const r=el('tr'),d=el('td',D.trips.length?'조건에 맞는 기록이 없습니다.':'아직 기록이 없습니다. 위에서 등록하거나, 쓰던 엑셀을 붙여넣으세요.','none');d.colSpan=7;r.append(d);b.replaceChildren(r);return}
-b.replaceChildren(...l.map(t=>{const r=el('tr');r.append(el('td',dot(t.date)),el('td',t.person,'one'),el('td',t.place,t.place.length<10?'one':''),el('td',num(t.km),'one'),el('td',t.purpose,t.purpose.length<8?'one':''),el('td',t.note,'note'));const a=el('td',null,'act'),e=el('button','수정'),x=el('button','삭제');
+b.replaceChildren(...l.map(t=>{const r=el('tr');r.append(el('td',dot(t.date)),el('td',t.person,t.person.length<9?'one':''),el('td',t.place,t.place.length<10?'one':''),el('td',num(t.km),'one'),el('td',t.purpose,t.purpose.length<8?'one':''),el('td',t.note,'note'));const a=el('td',null,'act'),e=el('button','수정'),x=el('button','삭제');
 if(t.op){r.className=t.op.err?'fail':'wait';if(t.op.err){a.replaceChildren();const m=el('div',t.op.type=='delete'?'삭제 안 됨':'저장 안 됨');m.title=t.op.err;a.append(m);e.textContent='재시도';x.textContent='취소';e.onclick=()=>{const v=S.trips.find(y=>y.id===t.id);if(!t.op.ver&&v)t.op.ver=v.ver;t.op.err=null;draw();flush()};x.onclick=()=>{ops=ops.filter(o=>o!==t.op);draw();load(true)};a.append(e,x);r.append(a);return r}}
 e.onclick=()=>{editing=t;E.set(t);$('#dedit').showModal()};x.onclick=()=>{const o=queue('delete',t);toast('삭제했습니다.',()=>{if(!o.sent&&ops.includes(o)){ops=ops.filter(y=>y!==o);draw()}else queue('restore',{...t,op:null})})};a.append(e,x);r.append(a);return r}))}
 function prow(){const q=$('#pq').value.trim().toLowerCase(),c={};D.trips.forEach(t=>c[t.place]=(c[t.place]||0)+1);const l=D.places.filter(p=>p.name.toLowerCase().includes(q)).sort((a,b)=>a.name.localeCompare(b.name,'ko'));
