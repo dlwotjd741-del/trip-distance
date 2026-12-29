@@ -1,6 +1,7 @@
 /**
  * 출장 거리 대장 - 저장 서버 (Google Apps Script)
  * 1) script.google.com 새 프로젝트에 이 코드를 붙여넣고 저장
+ *    HTML 파일 'index' 를 추가해 index.html 내용도 붙여넣기
  * 2) setup 을 [실행] → 내 드라이브에 '출장 거리 대장' 시트가 생기고, '설정' 탭에 접속 비밀번호가 적힘
  * 3) 배포 > 새 배포 > 웹 앱 (실행: 나, 액세스: 모든 사용자)
  */
@@ -24,7 +25,9 @@ function setup() {
   console.log('시트 주소: ' + ss.getUrl());
 }
 
-function doGet() { return out({ ok: true, app: '출장 거리 대장' }); }
+function doGet() { // 화면(index.html)을 바로 보여 줌
+  return HtmlService.createHtmlOutputFromFile('index').setTitle('출장 거리 대장').addMetaTag('viewport', 'width=device-width, initial-scale=1');
+}
 
 function doPost(e) {
   try {
