@@ -61,7 +61,7 @@ dialog form{margin:12px 0 0!important}
 <div id="toast" role="status" hidden><span></span><button hidden>되돌리기</button></div>
 <script>{
 // 저장 서버(구글 앱스 스크립트 웹 앱) 주소
-const API='';
+const API='https://script.google.com/macros/s/AKfycbzL5tkdKPOW7NMJEHdVdMhpifx1_wmAcfghktYxmJCIkz861ZKWmU97iBXOCV8XYMZL/exec';
 const $=s=>document.querySelector(s),el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
 let pw='',D={trips:[],bin:[],places:[]},editing=null,oldPlace='',parsed=[];
 const dot=d=>d.replaceAll('-','.'),num=k=>k==null?'':k.toLocaleString('ko-KR');
