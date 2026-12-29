@@ -26,22 +26,33 @@ function setup() {
 }
 
 function doGet() { // 화면(index.html)을 바로 보여 줌
-  return HtmlService.createHtmlOutputFromFile('index').setTitle('출장 거리 대장').addMetaTag('viewport', 'width=device-width, initial-scale=1');
+  return HtmlService.createHtmlOutputFromFile('index').setTitle('경산팀 출장대장').addMetaTag('viewport', 'width=device-width, initial-scale=1');
 }
 
 function doPost(e) {
   try {
     var q = JSON.parse(e.postData.contents);
-    var ss = SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('SHEET_ID')), conf = ss.getSheetByName(CONF);
-    var pw = conf ? String(conf.getRange(2, 2).getValue()).trim() : '';
-    if (!pw) return out({ error: '시트의 설정 탭에 접속 비밀번호가 없습니다.', code: 500 });
-    if (String(q.pw || '') !== pw) { Utilities.sleep(1500); return out({ error: '비밀번호가 맞지 않습니다.', code: 401 }); }
+    var cache = CacheService.getScriptCache(), ss = null, pw = cache.get('pw');
+    var open = function () { return ss || (ss = SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('SHEET_ID'))); };
+    if (!pw || String(q.pw || '') !== pw) { // 기억해 둔 비밀번호와 다르면 시트에서 다시 확인
+      var conf = open().getSheetByName(CONF);
+      pw = conf ? String(conf.getRange(2, 2).getValue()).trim() : '';
+      if (!pw) return out({ error: '시트의 설정 탭에 접속 비밀번호가 없습니다.', code: 500 });
+      cache.put('pw', pw, 300);
+      if (String(q.pw || '') !== pw) { Utilities.sleep(1500); return out({ error: '비밀번호가 맞지 않습니다.', code: 401 }); }
+    }
+    if (q.action === 'data' && !q.fresh) { // 바뀐 것이 없으면 시트를 열지 않고 바로 응답
+      var hit = load(cache);
+      if (hit) return ContentService.createTextOutput(hit).setMimeType(ContentService.MimeType.JSON);
+    }
     var lock = LockService.getScriptLock();
     if (!lock.tryLock(20000)) fail('사용자가 몰려 저장하지 못했습니다. 잠시 뒤 다시 해 주세요.', 503);
     try {
-      var r = run(ss, q);
+      cache.remove('data');
+      var r = run(open(), q);
       SpreadsheetApp.flush();
       var d = data(ss);
+      save(cache, JSON.stringify(d));
       d.result = r;
       return out(d);
     } finally { lock.releaseLock(); }
@@ -49,6 +60,15 @@ function doPost(e) {
     if (!x.code) console.error(x && x.stack || x);
     return out({ error: x.code ? x.message : '서버에서 처리하지 못했습니다.', code: x.code || 500 });
   }
+}
+
+// 목록을 압축해 최대 10분 기억 (시트를 직접 고친 내용은 화면의 [새로고침]으로 바로 반영)
+function save(cache, s) {
+  try { cache.put('data', Utilities.base64Encode(Utilities.gzip(Utilities.newBlob(s, 'text/plain', 'd')).getBytes()), 600); } catch (e) { /* 너무 크면 기억하지 않음 */ }
+}
+function load(cache) {
+  var z = cache.get('data');
+  return z ? Utilities.ungzip(Utilities.newBlob(Utilities.base64Decode(z), 'application/x-gzip', 'd.gz')).getDataAsString('UTF-8') : null;
 }
 
 function out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
@@ -65,13 +85,17 @@ function run(ss, q) {
     return null;
   }
   if (q.action === 'edit') {
-    t = clean(q.trip); i = check(log, t.id, q.ver);
+    t = clean(q.trip);
+    if (sameRow(ss, log, t)) return null; // 이미 같은 내용으로 저장됨
+    i = check(log, t.id, q.ver);
     log.getRange(i, 1, 1, 7).setValues([cells(t)]); addPlaces(pl, [t]);
     return null;
   }
   if (q.action === 'delete' || q.action === 'restore') {
     var a = q.action === 'delete' ? log : bin, b = a === log ? bin : log;
-    i = check(a, q.id, q.ver);
+    if (!find(a, q.id) && find(b, q.id)) return null; // 이미 옮겨짐
+    i = q.action === 'restore' ? find(bin, q.id) : check(a, q.id, q.ver); // 되돌리기는 버전 확인 불필요
+    if (!i) fail('되돌릴 기록을 찾지 못했습니다.', 409);
     append(b, [trip(a.getRange(i, 1, 1, 7).getValues()[0], ss.getSpreadsheetTimeZone())]);
     a.deleteRow(i);
     return null;
@@ -149,6 +173,10 @@ function find(s, id) {
   for (var i = 0; i < n; i++) if (String(v[i][0]) === id) return i + 2;
   return 0;
 }
+function sameRow(ss, s, t) {
+  var i = find(s, t.id);
+  return i && key(trip(s.getRange(i, 1, 1, 7).getValues()[0], ss.getSpreadsheetTimeZone())) === key(t);
+}
 function check(s, id, ver) {
   var i = find(s, id);
   if (!i || trip(s.getRange(i, 1, 1, 7).getValues()[0], s.getParent().getSpreadsheetTimeZone()).ver !== ver) fail('다른 사람이 먼저 고친 기록입니다. 최신 내용을 확인한 뒤 다시 고쳐 주세요.', 409);
@@ -173,7 +201,6 @@ function addPlaces(s, list) {
 function data(ss) {
   return {
     trips: read(ss, LOG),
-    bin: read(ss, TRASH).slice(-20),
     places: ss.getSheetByName(PLACES).getDataRange().getValues().slice(1).filter(function (r) { return r[0] !== '' && r[1] !== '' && !isNaN(r[1]); }).map(function (r) { return { name: String(r[0]).trim(), km: Number(r[1]) }; })
   };
 }
