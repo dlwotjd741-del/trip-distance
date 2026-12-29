@@ -5,8 +5,8 @@
  * 2) setup 을 [실행] → 내 드라이브에 '출장 거리 대장' 시트가 생기고, '설정' 탭에 접속 비밀번호가 적힘
  * 3) 배포 > 새 배포 > 웹 앱 (실행: 나, 액세스: 모든 사용자)
  */
-var LOG = '출장기록', PLACES = '장소별거리', TRASH = '삭제된기록', CONF = '설정';
-var HEAD = ['일시', '출장자', '장소', '거리(km)', '목적', '내용', 'ID'];
+var LOG = '출장기록', PLACES = '장소별거리', TRASH = '삭제된기록', CONF = '설정', PROJ = '사업목록';
+var HEAD = ['일시', '출장자', '장소', '거리(km)', '목적', '내용', 'ID', '사업명'];
 
 function setup() {
   var P = PropertiesService.getScriptProperties(), id = P.getProperty('SHEET_ID');
@@ -48,7 +48,7 @@ function doPost(e) {
     var lock = LockService.getScriptLock();
     if (!lock.tryLock(20000)) fail('사용자가 몰려 저장하지 못했습니다. 잠시 뒤 다시 해 주세요.', 503);
     try {
-      cache.remove('data');
+      cache.remove('data2');
       var r = run(open(), q);
       SpreadsheetApp.flush();
       var d = data(ss);
@@ -64,10 +64,10 @@ function doPost(e) {
 
 // 목록을 압축해 최대 10분 기억 (시트를 직접 고친 내용은 화면의 [새로고침]으로 바로 반영)
 function save(cache, s) {
-  try { cache.put('data', Utilities.base64Encode(Utilities.gzip(Utilities.newBlob(s, 'text/plain', 'd')).getBytes()), 600); } catch (e) { /* 너무 크면 기억하지 않음 */ }
+  try { cache.put('data2', Utilities.base64Encode(Utilities.gzip(Utilities.newBlob(s, 'text/plain', 'd')).getBytes()), 600); } catch (e) { /* 너무 크면 기억하지 않음 */ }
 }
 function load(cache) {
-  var z = cache.get('data');
+  var z = cache.get('data2');
   return z ? Utilities.ungzip(Utilities.newBlob(Utilities.base64Decode(z), 'application/x-gzip', 'd.gz')).getDataAsString('UTF-8') : null;
 }
 
@@ -88,7 +88,8 @@ function run(ss, q) {
     t = clean(q.trip);
     if (sameRow(ss, log, t)) return null; // 이미 같은 내용으로 저장됨
     i = check(log, t.id, q.ver);
-    log.getRange(i, 1, 1, 7).setValues([cells(t)]); addPlaces(pl, [t]);
+    if (q.trip.project === undefined) t.project = trip(log.getRange(i, 1, 1, 8).getValues()[0], ss.getSpreadsheetTimeZone()).project; // 예전 화면에서 고친 경우 사업명 유지
+    log.getRange(i, 1, 1, 8).setValues([cells(t)]); addPlaces(pl, [t]);
     return null;
   }
   if (q.action === 'delete' || q.action === 'restore') {
@@ -96,17 +97,17 @@ function run(ss, q) {
     if (!find(a, q.id) && find(b, q.id)) return null; // 이미 옮겨짐
     i = q.action === 'restore' ? find(bin, q.id) : check(a, q.id, q.ver); // 되돌리기는 버전 확인 불필요
     if (!i) fail('되돌릴 기록을 찾지 못했습니다.', 409);
-    append(b, [trip(a.getRange(i, 1, 1, 7).getValues()[0], ss.getSpreadsheetTimeZone())]);
+    append(b, [trip(a.getRange(i, 1, 1, 8).getValues()[0], ss.getSpreadsheetTimeZone())]);
     a.deleteRow(i);
     return null;
   }
   if (q.action === 'import') {
     if (!Array.isArray(q.trips) || q.trips.length > 3000) fail('한 번에 3000건까지 넣을 수 있습니다.');
     var have = {}, add = [];
-    read(ss, LOG).forEach(function (x) { have[key(x)] = 1; });
+    read(ss, LOG).forEach(function (x) { have[base(x)] = 1; });
     q.trips.forEach(function (x, n) {
       try { x = clean(x); } catch (e) { fail((n + 1) + '번째 줄: ' + e.message); }
-      if (have[key(x)]) return;
+      if (have[base(x)]) return; // 사업명만 다른 것은 같은 기록으로 봄
       x.id = Utilities.getUuid(); add.push(x);
     });
     append(log, add); addPlaces(pl, add);
@@ -125,14 +126,46 @@ function run(ss, q) {
     pl.getRange(at || pl.getLastRow() + 1, 1, 1, 2).setValues([["'" + name, q.km]]);
     return null;
   }
+  if (q.action === 'project') {
+    var ps = projects(ss), rows = ps.getDataRange().getValues().map(function (r) { return String(r[0]).trim(); });
+    if (q.names) { // 여러 개 한꺼번에 추가
+      var fresh = [];
+      q.names.slice(0, 200).forEach(function (n) { n = String(n).trim(); if (n && n.length <= 100 && rows.indexOf(n) < 0) { rows.push(n); fresh.push(["'" + n]); } });
+      if (fresh.length) ps.getRange(ps.getLastRow() + 1, 1, fresh.length, 1).setValues(fresh);
+      return { added: fresh.length };
+    }
+    var old = String(q.old || ''), now = String(q.name || '').trim(); i = rows.indexOf(old, 1);
+    if (!old || i < 1) fail('다른 사람이 먼저 고친 사업명입니다. 최신 내용을 확인해 주세요.', 409);
+    if (q.remove) { ps.deleteRow(i + 1); return null; }
+    if (!now || now.length > 100) fail('사업명을 입력해 주세요.');
+    if (now !== old && rows.indexOf(now) > 0) fail('이미 등록된 사업명입니다: ' + now);
+    ps.getRange(i + 1, 1).setValue("'" + now);
+    var m = log.getLastRow() - 1; // 이미 저장된 기록의 사업명도 함께 바꿈
+    if (m > 0) {
+      var col = log.getRange(2, 8, m, 1).getValues();
+      col.forEach(function (r, k) { if (String(r[0]).trim() === old) log.getRange(k + 2, 8).setValue("'" + now); });
+    }
+    return null;
+  }
   fail('알 수 없는 요청입니다.');
+}
+
+function projects(ss) {
+  var s = ss.getSheetByName(PROJ);
+  if (!s) {
+    s = ss.insertSheet(PROJ);
+    s.getRange(1, 1, 2, 1).setValues([['사업명'], ['공통사업']]);
+    s.getRange(1, 1).setBackground('#fcd5b4').setFontWeight('bold');
+    s.setFrozenRows(1);
+  }
+  return s;
 }
 
 function goodKm(k) { return typeof k === 'number' && k >= 0 && k <= 5000; }
 function clean(x) {
   x = x || {};
   var t = { id: String(x.id || ''), km: x.km == null ? null : x.km };
-  ['date', 'person', 'place', 'purpose', 'note'].forEach(function (k) {
+  ['date', 'person', 'place', 'purpose', 'note', 'project'].forEach(function (k) {
     t[k] = String(x[k] == null ? '' : x[k]).trim();
     if (t[k].length > 1000) fail('내용이 너무 깁니다 (1000자까지).');
   });
@@ -142,25 +175,26 @@ function clean(x) {
   if (t.km !== null && !goodKm(t.km)) fail('거리는 0~5000 사이 숫자로 입력해 주세요.');
   return t;
 }
-function key(t) { return JSON.stringify([t.date, t.person, t.place, t.km, t.purpose, t.note]); }
+function base(t) { return JSON.stringify([t.date, t.person, t.place, t.km, t.purpose, t.note]); }
+function key(t) { return base(t) + '|' + (t.project || ''); }
 // 앞에 ' 를 붙여 수식이나 날짜로 바뀌지 않고 글자 그대로 저장
 function cells(t) {
   var s = function (v) { return v ? "'" + v : ''; };
-  return [t.date, s(t.person), s(t.place), t.km === null ? '' : t.km, s(t.purpose), s(t.note), s(t.id)];
+  return [t.date, s(t.person), s(t.place), t.km === null ? '' : t.km, s(t.purpose), s(t.note), s(t.id), s(t.project)];
 }
 function trip(r, tz) {
   var d = r[0], m;
   if (d instanceof Date) d = Utilities.formatDate(d, tz, 'yyyy-MM-dd');
   else { m = String(d).match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/); d = m ? m[1] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[3]).slice(-2) : ''; }
   var k = r[3] === '' ? null : Number(String(r[3]).replace(/,|km/gi, ''));
-  var t = { date: d, person: String(r[1]).trim(), place: String(r[2]).trim(), km: k === null || isNaN(k) ? null : k, purpose: String(r[4]).trim(), note: String(r[5]).trim(), id: String(r[6]) };
+  var t = { date: d, person: String(r[1]).trim(), place: String(r[2]).trim(), km: k === null || isNaN(k) ? null : k, purpose: String(r[4]).trim(), note: String(r[5]).trim(), id: String(r[6]), project: String(r[7] || '').trim() };
   t.ver = Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, key(t), Utilities.Charset.UTF_8));
   return t;
 }
 function read(ss, name) {
   var s = ss.getSheetByName(name), n = s.getLastRow() - 1;
   if (n < 1) return [];
-  var v = s.getRange(2, 1, n, 7).getValues(), tz = ss.getSpreadsheetTimeZone();
+  var v = s.getRange(2, 1, n, 8).getValues(), tz = ss.getSpreadsheetTimeZone();
   v.forEach(function (r, i) { // 시트에 직접 적은 줄에는 ID를 붙여 줌
     if (!r[6] && r[0] && r[1]) { r[6] = Utilities.getUuid(); s.getRange(i + 2, 7).setValue("'" + r[6]); }
   });
@@ -175,11 +209,11 @@ function find(s, id) {
 }
 function sameRow(ss, s, t) {
   var i = find(s, t.id);
-  return i && key(trip(s.getRange(i, 1, 1, 7).getValues()[0], ss.getSpreadsheetTimeZone())) === key(t);
+  return i && key(trip(s.getRange(i, 1, 1, 8).getValues()[0], ss.getSpreadsheetTimeZone())) === key(t);
 }
 function check(s, id, ver) {
   var i = find(s, id);
-  if (!i || trip(s.getRange(i, 1, 1, 7).getValues()[0], s.getParent().getSpreadsheetTimeZone()).ver !== ver) fail('다른 사람이 먼저 고친 기록입니다. 최신 내용을 확인한 뒤 다시 고쳐 주세요.', 409);
+  if (!i || trip(s.getRange(i, 1, 1, 8).getValues()[0], s.getParent().getSpreadsheetTimeZone()).ver !== ver) fail('다른 사람이 먼저 고친 기록입니다. 최신 내용을 확인한 뒤 다시 고쳐 주세요.', 409);
   return i;
 }
 function append(s, list) {
@@ -187,7 +221,8 @@ function append(s, list) {
   var at = s.getLastRow() + 1;
   if (at + list.length - 1 > s.getMaxRows()) s.insertRowsAfter(s.getMaxRows(), at + list.length - 1 - s.getMaxRows());
   s.getRange(at, 1, list.length, 1).setNumberFormat('yyyy.mm.dd');
-  s.getRange(at, 1, list.length, 7).setValues(list.map(cells));
+  s.getRange(at, 1, list.length, 8).setValues(list.map(cells));
+  if (s.getRange(1, 8).getValue() === '') s.getRange(1, 8).setValue('사업명').setBackground('#fcd5b4').setFontWeight('bold');
 }
 function addPlaces(s, list) {
   var have = {}, add = [];
@@ -201,6 +236,7 @@ function addPlaces(s, list) {
 function data(ss) {
   return {
     trips: read(ss, LOG),
+    projects: projects(ss).getDataRange().getValues().slice(1).map(function (r) { return String(r[0]).trim(); }).filter(String),
     places: ss.getSheetByName(PLACES).getDataRange().getValues().slice(1).filter(function (r) { return r[0] !== '' && r[1] !== '' && !isNaN(r[1]); }).map(function (r) { return { name: String(r[0]).trim(), km: Number(r[1]) }; })
   };
 }

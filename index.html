@@ -4,7 +4,7 @@
 :root{--ink:#1d1a17;--mute:#6b625a;--line:#cfc6bd;--peach:#fcd5b4;--pale:#fff4ea;--deep:#a3400c;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 "Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif;letter-spacing:-.045em;word-spacing:-.03em;word-break:keep-all;overflow-wrap:anywhere}
-main,.top{max-width:1240px;margin:auto;padding:0 20px}
+main,.top{max-width:1440px;margin:auto;padding:0 20px}
 header{background:var(--peach)}.top{display:flex;flex-wrap:wrap;align-items:end;gap:8px 32px;padding-top:18px}
 h1{font-size:28px;line-height:1.2;margin:0 0 16px}
 [role=tablist]{display:flex;gap:4px}[role=tab]{border:0;background:none;padding:10px 20px;border-radius:6px 6px 0 0;font-weight:700}
@@ -19,9 +19,9 @@ button:disabled{opacity:.5;cursor:default}
 :focus-visible{outline:3px solid #1b66c9;outline-offset:1px}
 label{font-size:14px;font-weight:700;display:block}label>*{font-weight:400;font-size:16px;margin-top:3px}
 form.entry{background:var(--pale);padding:16px;margin:20px 0;display:grid;gap:12px;grid-template-columns:160px 130px minmax(0,1.2fr) 110px minmax(0,1fr)}
-.entry .wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end}
+.entry .wide{grid-column:1/-1;display:grid;grid-template-columns:302px minmax(0,1fr) auto;gap:12px;align-items:end}
 .hint{grid-column:1/-1;order:1;font-size:15px}.hint:empty{display:none}.entry .wide{order:2}.hint ul{list-style:none;margin:4px 0 0;padding:0;background:#fff;border:1px solid var(--line)}.hint li{display:grid;grid-template-columns:minmax(0,1fr) 90px minmax(0,2fr);gap:4px 14px;padding:7px 12px;align-items:baseline}.hint li+li{border-top:1px solid var(--line)}.hint b{color:var(--deep);font-size:18px;text-align:right}.hint small{font-size:14px;color:var(--mute)}
-.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:20px 0 12px}.bar label{width:130px}.bar .q{flex:1 1 180px}.bar .r{margin-left:auto;display:flex;gap:8px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:20px 0 12px}.bar label{width:112px}.bar .q{flex:1 1 140px}.bar .r{margin-left:auto;display:flex;gap:8px}
 #sum{margin:0 0 8px}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 th,td{border:1px solid var(--line);padding:9px 10px;text-align:center}th{background:var(--peach)}
@@ -29,48 +29,52 @@ td.note{text-align:left;white-space:pre-wrap;overflow-wrap:anywhere}td.act{white
 td.act button{min-height:36px;padding:2px 10px;font-size:14px;margin:0 2px}
 .none{padding:36px 10px;text-align:center;color:var(--mute)}
 .places{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:28px;align-items:start}
-.places form{background:var(--pale);padding:16px;margin-top:20px;display:grid;gap:12px}
+.jt{margin-top:20px}.bar .pj{width:160px}.places form{background:var(--pale);padding:16px;margin-top:20px;display:grid;gap:12px}
 dialog{border:0;border-radius:8px;padding:24px;width:min(760px,94vw);box-shadow:0 12px 50px #0006}dialog::backdrop{background:#0007}
 dialog h2{margin:0 0 6px;font-size:21px}dialog p{margin:6px 0 12px}dialog .r{display:flex;justify-content:end;gap:8px;margin-top:14px}
 dialog form{margin:12px 0 0!important}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1d1a17;color:#fff;padding:10px 18px;border-radius:6px;display:flex;gap:14px;align-items:center;max-width:92vw}
 #toast button{background:none;color:#fcd5b4;border-color:#fcd5b4;min-height:36px}#login{max-width:420px;margin:48px auto;padding:0 20px;display:grid;gap:14px}#login h2{margin:0;font-size:21px}#login p{margin:0;color:#b3261e}#net button{min-height:32px;padding:2px 12px;font-size:14px;margin-left:8px}[hidden]{display:none!important}
-@media(max-width:760px){form.entry{grid-template-columns:1fr 1fr}.places{grid-template-columns:minmax(0,1fr);gap:0}.bar .r{margin:0}
-#trips thead{display:none}#trips tr{display:grid;grid-template-columns:auto auto 1fr auto;gap:2px 12px;border-bottom:1px solid var(--line);padding:10px 0;text-align:left}#trips td{border:0;padding:2px 0;text-align:left;width:auto}#trips td.note,#trips td.act{grid-column:1/-1}#trips .none{grid-column:1/-1}}
+@media(max-width:880px){form.entry{grid-template-columns:1fr 1fr}.entry .wide{grid-template-columns:minmax(0,1fr) auto}.entry .wide label:first-child{grid-column:1/-1}.places{grid-template-columns:minmax(0,1fr);gap:0}.bar .r{margin:0}
+#trips thead{display:none}#trips tr{display:grid;grid-template-columns:auto auto 1fr auto;gap:2px 12px;border-bottom:1px solid var(--line);padding:10px 0;text-align:left}#trips td{border:0;padding:2px 0;text-align:left;width:auto}#trips td.note,#trips td.act{grid-column:1/-1}#trips td.job{grid-column:2/-1}#trips td.job:empty,#trips td.note:empty{display:none}#trips .none{grid-column:1/-1}}
 tr.wait td{color:var(--mute)}tr.fail td{background:#fdecea}td.act div{color:#b3261e;font-size:13px;font-weight:700}
 /* 표: 칸 너비를 고정해 짧은 말이 중간에서 끊기지 않게 함 */
-table{letter-spacing:-.04em}td:first-child,#trips td:nth-child(4){letter-spacing:-.01em}#trips td:nth-child(n+2):nth-child(-n+6):not(:nth-child(4)){letter-spacing:-.065em}td.one{white-space:nowrap}th{white-space:nowrap}
-@media(min-width:761px){table{table-layout:fixed;font-size:15px}td{height:52px;padding:7px 10px}
-#trips th:nth-child(1){width:108px}#trips th:nth-child(2){width:106px}#trips th:nth-child(3){width:140px}#trips th:nth-child(4){width:84px}#trips th:nth-child(5){width:104px}#trips td:nth-child(-n+5){padding-inline:5px}#trips th:nth-child(7),#ptab th:nth-child(4){width:122px}
+table{letter-spacing:-.04em}td:first-child,#trips td:nth-child(4){letter-spacing:-.01em}#trips td:nth-child(n+2):nth-child(-n+7):not(:nth-child(4)){letter-spacing:-.065em}td.one{white-space:nowrap}th{white-space:nowrap}
+@media(min-width:881px){table{table-layout:fixed;font-size:15px}td{height:52px;padding:7px 10px}
+#trips th:nth-child(1){width:96px}#trips th:nth-child(2){width:98px}#trips th:nth-child(3){width:128px}#trips th:nth-child(4){width:76px}#trips th:nth-child(5){width:84px}#trips th:nth-child(6){width:140px}#trips td:nth-child(-n+6){padding-inline:5px}#trips th:nth-child(8),#ptab th:nth-child(4),#jtab th:nth-child(4){width:112px}#jtab th:nth-child(2){width:100px}#jtab th:nth-child(3){width:130px}
 #ptab th:nth-child(2),#ptab th:nth-child(3){width:110px}td.act{padding-inline:4px;width:auto}}
-@media(max-width:760px){#ptab{font-size:15px}#ptab th,#ptab td{padding-inline:6px}}
+@media(max-width:880px){#ptab,#jtab{font-size:15px}#ptab th,#ptab td,#jtab th,#jtab td{padding-inline:6px}}
 </style></head><body>
 <header><div class="top"><h1>경산팀 출장대장</h1>
-<div role="tablist" hidden><button role="tab" id="t1" aria-controls="p1" aria-selected="true">출장 기록</button><button role="tab" id="t2" aria-controls="p2" aria-selected="false">장소별 거리</button></div><p id="net" hidden><span role="status"></span><button id="re">새로고침</button></p></div></header>
+<div role="tablist" hidden><button role="tab" id="t1" aria-controls="p1" aria-selected="true">출장 기록</button><button role="tab" id="t2" aria-controls="p2" aria-selected="false">장소별 거리</button><button role="tab" id="t3" aria-controls="p3" aria-selected="false">사업 목록</button></div><p id="net" hidden><span role="status"></span><button id="re">새로고침</button></p></div></header>
 <form id="login" hidden><h2>사무실 비밀번호를 입력하세요</h2><input type="text" autocomplete="username" value="출장거리대장" hidden><label>비밀번호<input id="pw" type="password" autocomplete="current-password" required></label><button class="go">들어가기</button><p id="lmsg" role="alert"></p></form>
 <main hidden>
 <section id="p1" role="tabpanel" aria-labelledby="t1">
 <form class="entry" id="add"></form>
-<div class="bar"><label>연도<select id="fy"></select></label><label>월<select id="fm"></select></label><label>출장자<select id="fp"></select></label><label class="q">검색<input id="fq" type="search" placeholder="장소, 목적, 내용"></label>
+<div class="bar"><label>연도<select id="fy"></select></label><label>월<select id="fm"></select></label><label>출장자<select id="fp"></select></label><label class="pj">사업명<select id="fj"></select></label><label class="q">검색<input id="fq" type="search" placeholder="장소, 목적, 내용"></label>
 <div class="r"><button id="imp">엑셀에서 붙여넣기</button><button id="exp">엑셀로 내려받기</button></div></div>
 <p id="sum"></p>
-<table id="trips"><thead><tr><th>일시</th><th>출장자</th><th>장소</th><th>거리(km)</th><th>목적</th><th>내용</th><th>관리</th></tr></thead><tbody></tbody></table>
+<table id="trips"><thead><tr><th>일시</th><th>출장자</th><th>장소</th><th>거리(km)</th><th>목적</th><th>사업명</th><th>내용</th><th>관리</th></tr></thead><tbody></tbody></table>
 </section>
 <section id="p2" role="tabpanel" aria-labelledby="t2" hidden><div class="places">
 <form id="padd"><label>장소<input id="pn" maxlength="100" required placeholder="예: 안동시청"></label><label>거리(km)<input id="pk" inputmode="decimal" required></label><button class="go">장소 등록</button></form>
 <div><div class="bar"><label class="q">장소 찾기<input id="pq" type="search"></label></div>
 <table id="ptab"><thead><tr><th>장소</th><th>거리(km)</th><th>출장 횟수</th><th>관리</th></tr></thead><tbody></tbody></table></div></div></section>
+<section id="p3" role="tabpanel" aria-labelledby="t3" hidden><div class="places">
+<form id="jadd"><label>사업명 추가<textarea id="jn" rows="5" required placeholder="여러 개면 한 줄에 하나씩"></textarea></label><button class="go">사업 등록</button></form>
+<div class="jt"><table id="jtab"><thead><tr><th>사업명</th><th>출장 횟수</th><th>거리 합계(km)</th><th>관리</th></tr></thead><tbody></tbody></table></div></div></section>
 </main>
 <datalist id="dplace"></datalist><datalist id="dperson"></datalist><datalist id="dpurpose"></datalist>
 <dialog id="dedit"><h2>출장 기록 수정</h2><form class="entry" id="edit"></form></dialog>
 <dialog id="dplaceedit"><h2>장소별 거리 수정</h2><p>이미 저장된 출장 기록의 거리는 바뀌지 않습니다.</p><form id="pedit"><label>장소<input id="en" maxlength="100" required></label><br><label>거리(km)<input id="ek" inputmode="decimal" required></label><div class="r"><button type="button" class="x">취소</button><button class="go">저장</button></div></form></dialog>
-<dialog id="dimp"><h2>엑셀에서 붙여넣기</h2><p>엑셀에서 일시~내용 칸을 선택해 복사(Ctrl+C)한 뒤 아래에 붙여넣으세요(Ctrl+V). 이미 있는 똑같은 기록은 건너뜁니다.</p><textarea id="itext" rows="8" aria-label="엑셀 내용"></textarea><p id="imsg" role="status"></p><div class="r"><button class="x">취소</button><button class="go" id="iok" disabled>등록</button></div></dialog>
+<dialog id="djob"><h2>사업명 수정</h2><p>이미 저장된 출장 기록의 사업명도 함께 바뀝니다.</p><form id="jedit"><label>사업명<input id="je" maxlength="100" required></label><div class="r"><button type="button" class="x">취소</button><button class="go">저장</button></div></form></dialog>
+<dialog id="dimp"><h2>엑셀에서 붙여넣기</h2><p>엑셀에서 일시~내용 칸(사업명이 있으면 내용 다음 칸)을 선택해 복사(Ctrl+C)한 뒤 아래에 붙여넣으세요(Ctrl+V). 이미 있는 똑같은 기록은 건너뜁니다.</p><textarea id="itext" rows="8" aria-label="엑셀 내용"></textarea><p id="imsg" role="status"></p><div class="r"><button class="x">취소</button><button class="go" id="iok" disabled>등록</button></div></dialog>
 <div id="toast" role="status" hidden><span></span><button hidden>되돌리기</button></div>
 <script>{
 // 저장 서버(구글 앱스 스크립트 웹 앱) 주소
 const API='https://script.google.com/macros/s/AKfycbzL5tkdKPOW7NMJEHdVdMhpifx1_wmAcfghktYxmJCIkz861ZKWmU97iBXOCV8XYMZL/exec';
 const $=s=>document.querySelector(s),el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
-let pw='',S={trips:[],places:[]},D=S,ops=[],busy=false,editing=null,oldPlace='',parsed=[];
+let pw='',S={trips:[],places:[],projects:[]},D=S,ops=[],busy=false,editing=null,oldPlace='',parsed=[];
 const dot=d=>d.replaceAll('-','.'),num=k=>k==null?'':k.toLocaleString('ko-KR');
 const today=()=>{const d=new Date();return[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
 const toKm=s=>{s=String(s??'').replace(/,|km/gi,'').trim();return s===''?null:Number(s)};
@@ -85,7 +89,7 @@ if(my===seq||b.action!='data'){S=d;draw();net('마지막 확인 '+new Date().toL
 async function post(u,b){net('저장 중');return call({action:u,...b})}
 async function load(fresh){if(busy||ops.some(o=>!o.err))return;try{await call({action:'data',fresh:!!fresh})}catch{}}
 // 등록·수정·삭제는 화면에 먼저 반영하고(ops), 저장은 뒤에서 순서대로 보냄
-function view(){let l=S.trips.slice();for(const o of ops){const i=l.findIndex(t=>t.id===o.trip.id),t={...o.trip,op:o};if(o.type=='delete'){if(o.err){if(i>=0)l[i]={...l[i],op:o}}else if(i>=0)l.splice(i,1)}else if(i>=0){if(o.type=='edit'||o.err)l[i]=t}else l.push(t)}return{trips:l,places:S.places}}
+function view(){let l=S.trips.slice();for(const o of ops){const i=l.findIndex(t=>t.id===o.trip.id),t={...o.trip,op:o};if(o.type=='delete'){if(o.err){if(i>=0)l[i]={...l[i],op:o}}else if(i>=0)l.splice(i,1)}else if(i>=0){if(o.type=='edit'||o.err)l[i]=t}else l.push(t)}return{trips:l,places:S.places,projects:S.projects||[]}}
 function queue(type,t){const{op,...trip}=t;if(op&&op.err)ops=ops.filter(o=>o!==op);const o={type,trip,ver:t.ver};ops.push(o);draw();flush();return o}
 async function flush(){if(busy)return;busy=true;try{for(let o;o=ops.find(x=>!x.err);){net('저장 중');const id=o.trip.id,ver=o.ver||S.trips.find(t=>t.id===id)?.ver,b=o.type=='add'?{trip:o.trip}:o.type=='edit'?{trip:o.trip,ver}:{id,ver};
 try{o.sent=true;await call({action:o.type,...b},()=>{ops=ops.filter(x=>x!==o)})}catch(e){o.err=e.message;for(const x of ops)if(x!==o&&!x.err&&x.trip.id===id)x.err='앞의 저장이 끝나지 않았습니다.';if(e.code)net('저장 안 된 기록 있음',1);draw();toast('저장하지 못했습니다. '+e.message);if(e.code==401)break}}}finally{busy=false}}
@@ -93,7 +97,8 @@ addEventListener('beforeunload',e=>{if(ops.length)e.preventDefault()});
 function show(on){$('main').hidden=$('[role=tablist]').hidden=$('#net').hidden=!on;$('#login').hidden=on}
 function lock(m){pw='';try{sessionStorage.removeItem('trip-pw')}catch{}show(false);$('#lmsg').textContent=m||''}
 async function enter(){const b=$('#login .go');b.disabled=true;b.textContent='확인 중';$('#lmsg').textContent='';try{await call({action:'data'});try{sessionStorage.setItem('trip-pw',pw)}catch{}$('#pw').value='';show(true)}catch(e){show(false);$('#lmsg').textContent=e.message}finally{b.disabled=false;b.textContent='들어가기'}}
-function fields(f,p,save){f.innerHTML=`<label>일시<input type="date" id="${p}date" required></label><label>출장자<input id="${p}person" list="dperson" required autocomplete="off"></label><label>장소(행선지)<input id="${p}place" list="dplace" autocomplete="off"></label><label>거리(km)<input id="${p}km" inputmode="decimal" autocomplete="off"></label><label>목적<input id="${p}purpose" list="dpurpose" autocomplete="off"></label><div class="wide"><label>내용<textarea id="${p}note" rows="1"></textarea></label><div>${p=='e'?'<button type="button" class="x">취소</button> ':''}<button class="go">${save}</button></div></div><div id="${p}hint" class="hint" role="status"></div>`;
+function jobs(s,v=s.value){const l=[...D.projects];if(v&&!l.includes(v))l.push(v);s.replaceChildren(new Option('선택 안 함',''),...l.map(x=>new Option(x)));s.value=v||''}
+function fields(f,p,save){f.innerHTML=`<label>일시<input type="date" id="${p}date" required></label><label>출장자<input id="${p}person" list="dperson" required autocomplete="off"></label><label>장소(행선지)<input id="${p}place" list="dplace" autocomplete="off"></label><label>거리(km)<input id="${p}km" inputmode="decimal" autocomplete="off"></label><label>목적<input id="${p}purpose" list="dpurpose" autocomplete="off"></label><div class="wide"><label>사업명<select id="${p}project"></select></label><label>내용<textarea id="${p}note" rows="1"></textarea></label><div>${p=='e'?'<button type="button" class="x">취소</button> ':''}<button class="go">${save}</button></div></div><div id="${p}hint" class="hint" role="status"></div>`;
 const g=k=>$('#'+p+k);g('place').addEventListener('input',hint);
 // 거리 칸은 채우지 않고, 이름이 일부라도 맞는 장소의 거리만 참고로 보여 줌
 function hint(){const n=g('place').value.replace(/\s/g,'').toLowerCase(),o=g('hint');o.replaceChildren();if(!n)return;
@@ -102,31 +107,34 @@ D.places.forEach(x=>at(x.name,x.km));D.trips.forEach(t=>{if(t.km==null||(p=='e'&
 const l=[...M.values()].sort((a,b)=>(b.k===n)-(a.k===n)||a.name.localeCompare(b.name,'ko')||b.c-a.c);
 if(!l.length){o.append('관련 거리가 없습니다. 거리를 입력해 등록하면 다음부터 여기에 나옵니다.');return}
 o.append(el('strong','관련 거리 (참고용)'));const u=el('ul');l.slice(0,8).forEach(m=>{const i=el('li');i.append(el('span',m.name),el('b',num(m.km)+'km'),el('small',m.last?`${m.c}회, 최근 ${dot(m.last.date)} ${m.last.person}`:'장소별 거리에 등록됨'));u.append(i)});o.append(u);if(l.length>8)o.append(`외 ${l.length-8}개. 행선지를 더 자세히 입력해 보세요.`)}
-return{get:()=>({date:g('date').value,person:g('person').value,place:g('place').value,km:toKm(g('km').value),purpose:g('purpose').value,note:g('note').value}),set:t=>{for(const k of['date','person','place','km','purpose','note'])g(k).value=t[k]??'';hint()}}}
+return{get:()=>({date:g('date').value,person:g('person').value,place:g('place').value,km:toKm(g('km').value),purpose:g('purpose').value,note:g('note').value,project:g('project').value}),set:t=>{jobs(g('project'),t.project);for(const k of['date','person','place','km','purpose','note'])g(k).value=t[k]??'';hint()}}}
 const A=fields($('#add'),'a','등록'),E=fields($('#edit'),'e','저장');
 let me='';try{me=localStorage.getItem('trip-me')||''}catch{}A.set({date:today(),person:me});
 async function submit(f,go){const b=f.querySelector('.go'),n=b.textContent;b.disabled=true;b.textContent='저장 중';try{await go()}catch(e){toast(e.message)}finally{b.disabled=false;b.textContent=n}}
 const badKm=k=>{if(k!=null&&!(k>=0&&k<=5000)){toast('거리는 0~5000 사이 숫자로 입력해 주세요.');return true}};
-$('#add').onsubmit=e=>{e.preventDefault();const t=A.get();if(badKm(t.km))return;for(const k in t)if(typeof t[k]=='string')t[k]=t[k].trim();if(!t.person){toast('출장자를 입력해 주세요.');return}try{localStorage.setItem('trip-me',t.person)}catch{}A.set({date:t.date,person:t.person});queue('add',{...t,id:crypto.randomUUID()});toast('등록했습니다.');$('#aplace').focus()};
+$('#add').onsubmit=e=>{e.preventDefault();const t=A.get();if(badKm(t.km))return;for(const k in t)if(typeof t[k]=='string')t[k]=t[k].trim();if(!t.person){toast('출장자를 입력해 주세요.');return}try{localStorage.setItem('trip-me',t.person)}catch{}A.set({date:t.date,person:t.person,project:t.project});queue('add',{...t,id:crypto.randomUUID()});toast('등록했습니다.');$('#aplace').focus()};
 $('#edit').onsubmit=e=>{e.preventDefault();const t={...E.get(),id:editing.id};if(badKm(t.km))return;for(const k in t)if(typeof t[k]=='string')t[k]=t[k].trim();if(!t.person){toast('출장자를 입력해 주세요.');return}$('#dedit').close();const p=editing.op,add=p&&p.type=='add'&&p.err;queue(add?'add':'edit',{...t,ver:editing.ver,op:p});toast('수정했습니다.')};
-const shown=()=>{const y=$('#fy').value,m=$('#fm').value,p=$('#fp').value,q=$('#fq').value.trim().toLowerCase();return D.trips.filter(t=>(!y||t.date.startsWith(y))&&(!y||!m||t.date.slice(5,7)==m)&&(!p||t.person==p)&&(!q||[t.person,t.place,t.purpose,t.note].join(' ').toLowerCase().includes(q)))};
+const shown=()=>{const y=$('#fy').value,m=$('#fm').value,p=$('#fp').value,j=$('#fj').value,q=$('#fq').value.trim().toLowerCase();return D.trips.filter(t=>(!y||t.date.startsWith(y))&&(!y||!m||t.date.slice(5,7)==m)&&(!p||t.person==p)&&(!j||(j=='-'?!t.project:t.project==j))&&(!q||[t.person,t.place,t.purpose,t.note,t.project].join(' ').toLowerCase().includes(q)))};
 function opts(s,all,l,lab=x=>x){const v=s.value;s.replaceChildren(new Option(all,''),...l.map(x=>new Option(lab(x),x)));s.value=l.includes(v)?v:''}
 const uniq=k=>[...new Set(D.trips.map(t=>t[k]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ko'));
 const dl=(i,l)=>$(i).replaceChildren(...l.map(x=>new Option(x)));
 opts($('#fm'),'전체',Array.from({length:12},(_,i)=>String(i+1).padStart(2,'0')),x=>+x+'월');
-function draw(){D=view();opts($('#fy'),'전체',[...new Set(D.trips.map(t=>t.date.slice(0,4)))].sort().reverse(),x=>x+'년');opts($('#fp'),'전체',uniq('person'));dl('#dperson',uniq('person'));dl('#dpurpose',uniq('purpose'));dl('#dplace',D.places.map(p=>p.name));rows();prow()}
+function draw(){D=view();opts($('#fy'),'전체',[...new Set(D.trips.map(t=>t.date.slice(0,4)))].sort().reverse(),x=>x+'년');opts($('#fp'),'전체',uniq('person'));opts($('#fj'),'전체',[...new Set([...D.projects,...uniq('project')]),'-'],x=>x=='-'?'사업명 없음':x);jobs($('#aproject'));dl('#dperson',uniq('person'));dl('#dpurpose',uniq('purpose'));dl('#dplace',D.places.map(p=>p.name));rows();prow();jrow()}
 function rows(){$('#fm').disabled=!$('#fy').value;const l=shown().map((t,i)=>[t,i]).sort((a,b)=>b[0].date.localeCompare(a[0].date)||b[1]-a[1]).map(x=>x[0]);
 $('#sum').textContent=`${l.length.toLocaleString()}건, 합계 ${num(Math.round(l.reduce((s,t)=>s+(t.km||0),0)*10)/10)}km`;$('#exp').disabled=!l.length;
-const b=$('#trips tbody');if(!l.length){const r=el('tr'),d=el('td',D.trips.length?'조건에 맞는 기록이 없습니다.':'아직 기록이 없습니다. 위에서 등록하거나, 쓰던 엑셀을 붙여넣으세요.','none');d.colSpan=7;r.append(d);b.replaceChildren(r);return}
-b.replaceChildren(...l.map(t=>{const r=el('tr');r.append(el('td',dot(t.date)),el('td',t.person,t.person.length<9?'one':''),el('td',t.place,t.place.length<10?'one':''),el('td',num(t.km),'one'),el('td',t.purpose,t.purpose.length<8?'one':''),el('td',t.note,'note'));const a=el('td',null,'act'),e=el('button','수정'),x=el('button','삭제');
+const b=$('#trips tbody');if(!l.length){const r=el('tr'),d=el('td',D.trips.length?'조건에 맞는 기록이 없습니다.':'아직 기록이 없습니다. 위에서 등록하거나, 쓰던 엑셀을 붙여넣으세요.','none');d.colSpan=8;r.append(d);b.replaceChildren(r);return}
+b.replaceChildren(...l.map(t=>{const r=el('tr');r.append(el('td',dot(t.date)),el('td',t.person,t.person.length<9?'one':''),el('td',t.place,t.place.length<10?'one':''),el('td',num(t.km),'one'),el('td',t.purpose,t.purpose.length<8?'one':''),el('td',t.project||'','job'),el('td',t.note,'note'));const a=el('td',null,'act'),e=el('button','수정'),x=el('button','삭제');
 if(t.op){r.className=t.op.err?'fail':'wait';if(t.op.err){a.replaceChildren();const m=el('div',t.op.type=='delete'?'삭제 안 됨':'저장 안 됨');m.title=t.op.err;a.append(m);e.textContent='재시도';x.textContent='취소';e.onclick=()=>{const v=S.trips.find(y=>y.id===t.id);if(!t.op.ver&&v)t.op.ver=v.ver;t.op.err=null;draw();flush()};x.onclick=()=>{ops=ops.filter(o=>o!==t.op);draw();load(true)};a.append(e,x);r.append(a);return r}}
 e.onclick=()=>{editing=t;E.set(t);$('#dedit').showModal()};x.onclick=()=>{const o=queue('delete',t);toast('삭제했습니다.',()=>{if(!o.sent&&ops.includes(o)){ops=ops.filter(y=>y!==o);draw()}else queue('restore',{...t,op:null})})};a.append(e,x);r.append(a);return r}))}
 function prow(){const q=$('#pq').value.trim().toLowerCase(),c={};D.trips.forEach(t=>c[t.place]=(c[t.place]||0)+1);const l=D.places.filter(p=>p.name.toLowerCase().includes(q)).sort((a,b)=>a.name.localeCompare(b.name,'ko'));
 const b=$('#ptab tbody');b.replaceChildren(...l.map(p=>{const r=el('tr');r.append(el('td',p.name),el('td',num(p.km)),el('td',c[p.name]||0));const a=el('td',null,'act'),e=el('button','수정'),x=el('button','삭제');e.onclick=()=>{oldPlace=p.name;$('#en').value=p.name;$('#ek').value=p.km;$('#dplaceedit').showModal()};
 x.onclick=()=>post('place',{old:p.name,remove:true}).then(()=>toast('장소를 삭제했습니다.',()=>post('place',p).catch(e=>toast(e.message)))).catch(e=>toast(e.message));a.append(e,x);r.append(a);return r}));if(!l.length){const r=el('tr'),d=el('td','등록된 장소가 없습니다.','none');d.colSpan=4;r.append(d);b.append(r)}}
+let oldJob='';function jrow(){const b=$('#jtab tbody');b.replaceChildren(...D.projects.map(p=>{const l=D.trips.filter(t=>t.project===p),r=el('tr');r.append(el('td',p),el('td',l.length),el('td',num(l.reduce((s,t)=>s+(t.km||0),0))));const a=el('td',null,'act'),e=el('button','수정'),x=el('button','삭제');e.onclick=()=>{oldJob=p;$('#je').value=p;$('#djob').showModal()};x.onclick=()=>{x.disabled=true;post('project',{old:p,remove:true}).then(()=>toast('목록에서 삭제했습니다. 이미 저장된 출장 기록은 그대로입니다.',()=>post('project',{names:[p]}).catch(e=>toast(e.message)))).catch(e=>{toast(e.message);x.disabled=false})};a.append(e,x);r.append(a);return r}))}
+$('#jadd').onsubmit=e=>{e.preventDefault();submit(e.target,async()=>{const r=await post('project',{names:$('#jn').value.split('\n').map(x=>x.trim()).filter(Boolean)});e.target.reset();toast(r.added?`${r.added}개를 등록했습니다.`:'이미 모두 등록된 사업명입니다.')})};
+$('#jedit').onsubmit=e=>{e.preventDefault();submit(e.target,async()=>{await post('project',{old:oldJob,name:$('#je').value});$('#djob').close();toast('수정했습니다.')})};
 $('#padd').onsubmit=e=>{e.preventDefault();const km=toKm($('#pk').value);if(badKm(km))return;submit(e.target,async()=>{await post('place',{name:$('#pn').value,km});e.target.reset();toast('장소를 등록했습니다.')})};
 $('#pedit').onsubmit=e=>{e.preventDefault();const km=toKm($('#ek').value);if(badKm(km))return;submit(e.target,async()=>{await post('place',{old:oldPlace,name:$('#en').value,km});$('#dplaceedit').close();toast('수정했습니다.')})};
-$('#fy').onchange=()=>{if(!$('#fy').value)$('#fm').value='';rows()};$('#fm').onchange=$('#fp').onchange=$('#fq').oninput=rows;$('#pq').oninput=prow;
+$('#fy').onchange=()=>{if(!$('#fy').value)$('#fm').value='';rows()};$('#fm').onchange=$('#fp').onchange=$('#fj').onchange=$('#fq').oninput=rows;$('#pq').oninput=prow;
 $('#exp').onclick=()=>{const l=shown().sort((a,b)=>a.date.localeCompare(b.date)),a=el('a');a.href=URL.createObjectURL(xlsx(l));a.download='출장거리대장_'+today().replaceAll('-','')+'.xlsx';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)};
 // 엑셀 파일 만들기 (외부 라이브러리 없음, 압축하지 않은 zip)
 function zip(files){const T=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xedb88320^n>>>1:n>>>1;return n>>>0}),E=new TextEncoder,P=[],C=[];let off=0;
@@ -136,23 +144,23 @@ const h=rec(30,w=>{w(0x04034b50,4);mid(w)});C.push(rec(46,w=>{w(0x02014b50,4);w(
 const cs=C.reduce((s,x)=>s+x.byteLength,0);return new Blob([...P,...C,rec(22,w=>{w(0x06054b50,4);w(0,2);w(0,2);w(files.length,2);w(files.length,2);w(cs,4);w(off,4);w(0,2)})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
 function xlsx(l){const esc=s=>String(s).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'').replace(/[&<>"]/g,c=>`&#${c.charCodeAt()};`),X='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',M='http://schemas.openxmlformats.org/spreadsheetml/2006/main',O='http://schemas.openxmlformats.org/officeDocument/2006/relationships',K='http://schemas.openxmlformats.org/package/2006/',A='application/vnd.openxmlformats-officedocument.spreadsheetml.';
 const S=(c,r,s,v)=>v===''||v==null?`<c r="${c}${r}" s="${s}"/>`:`<c r="${c}${r}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${esc(v)}</t></is></c>`,N=(c,r,s,v)=>v==null?S(c,r,s,''):`<c r="${c}${r}" s="${s}"><v>${v}</v></c>`;
-const rows=l.map((t,i)=>{const r=i+2,h=Math.min(400,Math.max(30,4+17*t.note.split('\n').reduce((s,x)=>s+1+Math.floor(x.length/38),0)));return`<row r="${r}" ht="${h}" customHeight="1">${N('A',r,3,Date.parse(t.date+'T00:00:00Z')/864e5+25569)}${S('B',r,2,t.person)}${S('C',r,2,t.place)}${N('D',r,2,t.km)}${S('E',r,2,t.purpose)}${S('F',r,2,t.note)}</row>`}).join('');
+const rows=l.map((t,i)=>{const r=i+2,h=Math.min(400,Math.max(30,4+17*t.note.split('\n').reduce((s,x)=>s+1+Math.floor(x.length/38),0)));return`<row r="${r}" ht="${h}" customHeight="1">${N('A',r,3,Date.parse(t.date+'T00:00:00Z')/864e5+25569)}${S('B',r,2,t.person)}${S('C',r,2,t.place)}${N('D',r,2,t.km)}${S('E',r,2,t.purpose)}${S('F',r,2,t.note)}${S('G',r,2,t.project)}</row>`}).join('');
 const xf=(n,f,b)=>`<xf numFmtId="${n}" fontId="${f}" fillId="${b}" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>`,sd=['left','right','top','bottom'],last=l.length+1;
 return zip([['[Content_Types].xml',`${X}<Types xmlns="${K}content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${A}sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="${A}worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="${A}styles+xml"/></Types>`],
 ['_rels/.rels',`${X}<Relationships xmlns="${K}relationships"><Relationship Id="rId1" Type="${O}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
-['xl/workbook.xml',`${X}<workbook xmlns="${M}" xmlns:r="${O}"><sheets><sheet name="출장거리대장" sheetId="1" r:id="rId1"/></sheets><definedNames><definedName name="_xlnm._FilterDatabase" localSheetId="0" hidden="1">출장거리대장!$A$1:$F$${last}</definedName><definedName name="_xlnm.Print_Titles" localSheetId="0">출장거리대장!$1:$1</definedName></definedNames></workbook>`],
+['xl/workbook.xml',`${X}<workbook xmlns="${M}" xmlns:r="${O}"><sheets><sheet name="출장거리대장" sheetId="1" r:id="rId1"/></sheets><definedNames><definedName name="_xlnm._FilterDatabase" localSheetId="0" hidden="1">출장거리대장!$A$1:$G$${last}</definedName><definedName name="_xlnm.Print_Titles" localSheetId="0">출장거리대장!$1:$1</definedName></definedNames></workbook>`],
 ['xl/_rels/workbook.xml.rels',`${X}<Relationships xmlns="${K}relationships"><Relationship Id="rId1" Type="${O}/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="${O}/styles" Target="styles.xml"/></Relationships>`],
 ['xl/styles.xml',`${X}<styleSheet xmlns="${M}"><numFmts count="1"><numFmt numFmtId="164" formatCode="yyyy\\.mm\\.dd"/></numFmts><fonts count="2"><font><sz val="11"/><name val="맑은 고딕"/></font><font><b/><sz val="11"/><name val="맑은 고딕"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFCD5B4"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="2"><border>${sd.map(x=>`<${x}/>`).join('')}<diagonal/></border><border>${sd.map(x=>`<${x} style="thin"/>`).join('')}<diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="4"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>${xf(0,1,2)}${xf(0,0,0)}${xf(164,0,0)}</cellXfs></styleSheet>`],
-['xl/worksheets/sheet1.xml',`${X}<worksheet xmlns="${M}"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols><col min="1" max="2" width="14" customWidth="1"/><col min="3" max="3" width="16" customWidth="1"/><col min="4" max="5" width="12" customWidth="1"/><col min="6" max="6" width="60" customWidth="1"/></cols><sheetData><row r="1" ht="30" customHeight="1">${['일  시','출장자','장  소','거  리(km)','목  적','내  용'].map((h,i)=>S('ABCDEF'[i],1,1,h)).join('')}</row>${rows}</sheetData><autoFilter ref="A1:F${last}"/><pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>`]])}
+['xl/worksheets/sheet1.xml',`${X}<worksheet xmlns="${M}"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols><col min="1" max="2" width="14" customWidth="1"/><col min="3" max="3" width="16" customWidth="1"/><col min="4" max="5" width="12" customWidth="1"/><col min="6" max="6" width="60" customWidth="1"/><col min="7" max="7" width="28" customWidth="1"/></cols><sheetData><row r="1" ht="30" customHeight="1">${['일  시','출장자','장  소','거  리(km)','목  적','내  용','사 업 명'].map((h,i)=>S('ABCDEFG'[i],1,1,h)).join('')}</row>${rows}</sheetData><autoFilter ref="A1:G${last}"/><pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>`]])}
 // 엑셀 복사 내용(탭 구분, 줄바꿈이 있는 칸은 따옴표) 해석
 function tsv(s){const R=[];let r=[],c='',q=false,st=true;s=s.replace(/\r\n?/g,'\n');for(let i=0;i<s.length;i++){const h=s[i];if(q){if(h=='"'){if(s[i+1]=='"'){c+='"';i++}else q=false}else c+=h}else if(h=='"'&&st){q=true;st=false}else if(h=='\t'){r.push(c);c='';st=true}else if(h=='\n'){r.push(c);R.push(r);r=[];c='';st=true}else{c+=h;st=false}}r.push(c);R.push(r);return R}
 function date(s){const m=String(s).trim().match(/^(\d{4}|\d{2})\s*[.\-\/년]\s*(\d{1,2})\s*[.\-\/월]\s*(\d{1,2})\s*[.일]?(?:\s*\(.\))?$/);if(!m)return'';const y=m[1].length==2?'20'+m[1]:m[1],d=new Date(+y,m[2]-1,+m[3]);return d.getMonth()==m[2]-1&&d.getDate()==+m[3]?`${y}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`:''}
-$('#itext').oninput=()=>{parsed=[];const bad=[];tsv($('#itext').value).forEach((r,n)=>{if(!r.some(c=>c.trim()))return;const i=r.findIndex(date);if(i<0){if(!r.some(c=>/일\s*시|출장자/.test(c)))bad.push(n+1);return}const [d,p,pl,k,pu,...no]=r.slice(i).map(c=>c.trim()),km=toKm(k);if(!p||(km!=null&&!(km>=0&&km<=5000))){bad.push(n+1);return}parsed.push({date:date(d),person:p,place:pl||'',km,purpose:pu||'',note:no.filter(Boolean).join(' ')})});
+$('#itext').oninput=()=>{parsed=[];const bad=[];tsv($('#itext').value).forEach((r,n)=>{if(!r.some(c=>c.trim()))return;const i=r.findIndex(date);if(i<0){if(!r.some(c=>/일\s*시|출장자/.test(c)))bad.push(n+1);return}const [d,p,pl,k,pu,...no]=r.slice(i).map(c=>c.trim()),km=toKm(k);if(!p||(km!=null&&!(km>=0&&km<=5000))){bad.push(n+1);return}parsed.push({date:date(d),person:p,place:pl||'',km,purpose:pu||'',note:no[0]||'',project:no[1]||''})});
 $('#imsg').textContent=(parsed.length?`${parsed.length}건을 읽었습니다.`:'')+(bad.length?` 읽지 못한 줄: ${bad.slice(0,10).join(', ')}${bad.length>10?' 등':''} (일시·출장자·거리 확인)`:'');$('#iok').disabled=!parsed.length};
 $('#imp').onclick=()=>{$('#itext').value='';$('#itext').oninput();$('#dimp').showModal()};
 $('#iok').onclick=()=>submit($('#dimp'),async()=>{const r=await post('import',{trips:parsed});$('#dimp').close();toast(`${r.added}건 등록${r.skipped?`, 중복 ${r.skipped}건 건너뜀`:''}`)});
 document.querySelectorAll('dialog .x').forEach(b=>b.onclick=()=>b.closest('dialog').close());
-const tabs=[$('#t1'),$('#t2')];tabs.forEach((b,i)=>{b.onclick=()=>tabs.forEach((t,j)=>{t.setAttribute('aria-selected',i==j);$('#p'+(j+1)).hidden=i!=j});b.onkeydown=e=>{if(/Arrow(Left|Right)/.test(e.key)){tabs[1-i].focus();tabs[1-i].click()}}});
+const tabs=[$('#t1'),$('#t2'),$('#t3')];tabs.forEach((b,i)=>{b.onclick=()=>tabs.forEach((t,j)=>{t.setAttribute('aria-selected',i==j);$('#p'+(j+1)).hidden=i!=j});b.onkeydown=e=>{if(/Arrow(Left|Right)/.test(e.key)){const n=tabs[(i+(e.key=='ArrowLeft'?2:1))%3];n.focus();n.click()}}});
 $('#login').onsubmit=e=>{e.preventDefault();pw=$('#pw').value.trim();enter()};
 $('#re').onclick=async()=>{$('#re').disabled=true;if(!busy)net('불러오는 중');await load(true);$('#re').disabled=false};
 let seen=Date.now();const poll=()=>{if(!document.hidden&&pw&&!$('main').hidden&&Date.now()-seen>50000){seen=Date.now();load()}};setInterval(poll,60000);document.addEventListener('visibilitychange',poll);
